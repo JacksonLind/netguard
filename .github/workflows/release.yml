@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build NetGuard.exe
+        run: pyinstaller --noconfirm NetGuard.spec
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path dist/NetGuard -DestinationPath "NetGuard-${{ github.ref_name }}-windows.zip"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NetGuard-${{ github.ref_name }}-windows.zip
+          body: |
+            NetGuard ${{ github.ref_name }}: a packet analyzer with a built-in intrusion detection system.
+
+            **Download:** `NetGuard-${{ github.ref_name }}-windows.zip`, unzip it, and run `NetGuard.exe` as Administrator.
+            Live capture requires [Npcap](https://npcap.com/#download) (tick "WinPcap API-compatible Mode" during install). Opening saved `.pcap` / `.pcapng` files works without it.
+
+            **Highlights**
+            - Live capture on any interface, or offline analysis of pcap files
+            - 14 IDS rules: port scans, SYN/UDP floods, ARP spoofing, brute force, SQL injection and more
+            - Live dashboard, connection tracker, BPF filtering, layer-by-layer packet view with hex dump
+            - Export captures to CSV, JSON or PCAP
+
+            Built automatically from this tag by GitHub Actions.
