@@ -36,14 +36,14 @@ class _DnsSignals(QObject):
 COLUMNS = [
     ("Protocol",  80,  Qt.AlignCenter),
     ("Source IP", 130, Qt.AlignLeft),
-    ("Src Port",  70,  Qt.AlignRight),
+    ("Src Port",  96,  Qt.AlignRight),
     ("Dest IP",   130, Qt.AlignLeft),
-    ("Dst Port",  70,  Qt.AlignRight),
+    ("Dst Port",  96,  Qt.AlignRight),
     ("State",     100, Qt.AlignCenter),
     ("Packets",   70,  Qt.AlignRight),
     ("Data",      80,  Qt.AlignRight),
     ("Duration",  80,  Qt.AlignRight),
-    ("Type",      90,  Qt.AlignCenter),
+    ("Type",      120, Qt.AlignCenter),
 ]
 
 STATE_COLORS = {
@@ -136,7 +136,7 @@ class ConnectionsTab(QWidget):
 
         clear_btn = QPushButton("Clear")
         clear_btn.setProperty("secondary", "true")
-        clear_btn.setFixedWidth(70)
+        clear_btn.setMinimumWidth(70)
         clear_btn.clicked.connect(self.clear)
         bar_layout.addWidget(clear_btn)
 

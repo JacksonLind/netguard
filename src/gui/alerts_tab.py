@@ -28,7 +28,7 @@ from src.core.ids_engine import IDSAlert
 from src.utils.helpers import format_timestamp
 
 COLUMNS = [
-    ("#",         40,  Qt.AlignRight),
+    ("#",         64,  Qt.AlignRight),
     ("Time",      90,  Qt.AlignLeft),
     ("Severity",  80,  Qt.AlignCenter),
     ("Category",  130, Qt.AlignLeft),
@@ -109,14 +109,14 @@ class AlertsTab(QWidget):
 
         export_btn = QPushButton("Export")
         export_btn.setProperty("secondary", "true")
-        export_btn.setFixedWidth(70)
+        export_btn.setMinimumWidth(70)
         export_btn.setToolTip("Save alerts to CSV or JSON")
         export_btn.clicked.connect(self._export_alerts)
         bar_layout.addWidget(export_btn)
 
         clear_btn = QPushButton("Clear")
         clear_btn.setProperty("secondary", "true")
-        clear_btn.setFixedWidth(70)
+        clear_btn.setMinimumWidth(70)
         clear_btn.clicked.connect(self.clear)
         bar_layout.addWidget(clear_btn)
 

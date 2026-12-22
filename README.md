@@ -4,6 +4,16 @@
 
 ---
 
+![NetGuard capture view: packet list with protocol colours, layer breakdown and hex dump](docs/screenshots/capture.png)
+
+| IDS alerts | Statistics | Connections |
+|---|---|---|
+| ![IDS alerts tab](docs/screenshots/alerts.png) | ![Statistics tab](docs/screenshots/stats.png) | ![Connections tab](docs/screenshots/connections.png) |
+
+*Screenshots show `samples/ids_demo.pcap`, a synthetic capture (port scan, SSH brute force, SQL injection, XSS, FTP cleartext login, DNS tunnelling, ARP spoofing) built by `samples/make_ids_demo.py`. Open it with **Open** to see the IDS fire.*
+
+---
+
 ## ✨ Features
 
 | Feature | Details |
@@ -148,7 +158,9 @@ See **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)** for:
 ├── run.ps1              ← Windows launcher (PowerShell — use if Smart App Control blocks .bat)
 ├── setup.sh  / run.sh   ← Linux launchers
 ├── samples/
-│   └── sample_capture.pcapng  ← Test file (18 packets: ARP, DNS, HTTP, ICMP, UDP, SSH, IPv6)
+│   ├── sample_capture.pcapng  ← Test file (18 packets: ARP, DNS, HTTP, ICMP, UDP, SSH, IPv6)
+│   ├── ids_demo.pcap          ← Synthetic attack traffic that triggers the IDS rules
+│   └── make_ids_demo.py       ← Regenerates ids_demo.pcap
 ├── src/
 │   ├── core/
 │   │   ├── capture_engine.py   ← Scapy capture thread

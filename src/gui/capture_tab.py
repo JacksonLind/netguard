@@ -209,7 +209,7 @@ class CaptureTab(QWidget):
 
         self._nlq_btn = QPushButton("🔍 NLQ")
         self._nlq_btn.setProperty("secondary", "true")
-        self._nlq_btn.setFixedWidth(70)
+        self._nlq_btn.setMinimumWidth(70)
         self._nlq_btn.setToolTip(
             "Natural Language Query — type a human-readable query and press this button.\n\n"
             "Examples:\n"
@@ -248,7 +248,7 @@ class CaptureTab(QWidget):
         self._bookmarks_btn = QPushButton("★ Bookmarks")
         self._bookmarks_btn.setProperty("secondary", "true")
         self._bookmarks_btn.setCheckable(True)
-        self._bookmarks_btn.setFixedWidth(120)
+        self._bookmarks_btn.setMinimumWidth(120)
         self._bookmarks_btn.setToolTip("Show only bookmarked packets")
         self._bookmarks_btn.clicked.connect(self._toggle_bookmarks)
         bar_layout.addWidget(self._bookmarks_btn)
@@ -262,7 +262,7 @@ class CaptureTab(QWidget):
 
         self._pause_btn = QPushButton("⏸ Pause")
         self._pause_btn.setProperty("secondary", "true")
-        self._pause_btn.setFixedWidth(100)
+        self._pause_btn.setMinimumWidth(100)
         self._pause_btn.setToolTip("Pause display updates (packets still captured)")
         self._pause_btn.setCheckable(True)
         self._pause_btn.clicked.connect(self._toggle_pause)
@@ -282,7 +282,7 @@ class CaptureTab(QWidget):
 
         clear_btn = QPushButton("Clear")
         clear_btn.setProperty("secondary", "true")
-        clear_btn.setFixedWidth(80)
+        clear_btn.setMinimumWidth(80)
         clear_btn.clicked.connect(self.clear)
         bar_layout.addWidget(clear_btn)
 

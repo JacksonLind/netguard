@@ -60,12 +60,17 @@ class MainWindow(QMainWindow):
             packet_callback=self._on_packet_captured,
             error_callback=self._on_capture_error,
         )
-        self._ids      = IDSEngine(alert_callback=self._on_alert_raised)
-        self._anomaly  = AnomalyEngine(event_callback=self._on_anomaly_detected)
+        # Alerts are handled from check()/analyze() return values in
+        # _handle_packet; a callback as well would add every alert twice.
+        self._ids      = IDSEngine()
+        self._anomaly  = AnomalyEngine()
         self._conn_tracker = ConnectionTracker()
         self._stream_reassembler = StreamReassembler()
         self._captured: list[dict] = []
         self._running   = False
+        # True while showing a loaded capture file: its packets carry old
+        # timestamps, so idle-timeout pruning against the clock would drop every flow.
+        self._offline_view = False
         self._pkt_rate_count: int = 0   # packets since last rate tick
 
         self._build_ui()
@@ -157,6 +162,12 @@ class MainWindow(QMainWindow):
 
         # Inject stream reassembler so capture tab can open stream viewers
         self._capture_tab.set_stream_reassembler(self._stream_reassembler)
+
+        # The stylesheet draws tab labels bold; give the tab bar a bold font too
+        # so Qt sizes each tab for the bold text instead of clipping it.
+        tab_font = self._tabs.tabBar().font()
+        tab_font.setWeight(QFont.DemiBold)
+        self._tabs.tabBar().setFont(tab_font)
 
         self._tabs.addTab(self._capture_tab, "📡  Capture")
         self._tabs.addTab(self._alerts_tab,  "🚨  IDS Alerts")
@@ -303,6 +314,7 @@ class MainWindow(QMainWindow):
         iface = self._iface_combo.currentData() or ""
         bpf   = self._bpf_input.text().strip()
 
+        self._offline_view = False
         self._ids.reset()
         self._anomaly.reset()
         self._conn_tracker.reset()
@@ -345,7 +357,8 @@ class MainWindow(QMainWindow):
 
     def _refresh_connections(self) -> None:
         """Prune stale connections and push the updated list to the connections tab."""
-        self._conn_tracker.prune()
+        if not self._offline_view:
+            self._conn_tracker.prune()
         self._conn_tab.update_connections(self._conn_tracker.get_active())
 
     def _focus_filter(self) -> None:
@@ -397,10 +410,12 @@ class MainWindow(QMainWindow):
                 self._conn_tracker.process(info)
                 self._stream_reassembler.process(info)
                 for alert in self._ids.check(info):
+                    alert.raw_packet = info
                     self._handle_alert(alert)
                 for event in self._anomaly.analyze(info):
                     self._handle_anomaly(event)
 
+            self._offline_view = True
             self._refresh_connections()
             count = len(self._captured)
             self._pkt_counter.setText(f"Packets: {count:,}")

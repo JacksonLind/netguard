@@ -108,7 +108,7 @@ class PacketDetailDialog(QDialog):
         btn_row.addStretch()
 
         close_btn = QPushButton("Close")
-        close_btn.setFixedWidth(90)
+        close_btn.setMinimumWidth(90)
         close_btn.clicked.connect(self.accept)
         btn_row.addWidget(close_btn)
 
